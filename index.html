@@ -1098,5 +1098,25 @@ const U = [{"name": "الاقترانات والمقادير الجبرية", "p
       renderHome();
     })();
   </script>
+<script>
+(function () {
+  if (!/\.github\.io$/.test(location.hostname)) return;
+  var base = 'https://abacus.jasoncameron.dev/', id = '/m12-vc-8k3q7x/visitors', seen = false;
+  try { seen = localStorage.getItem('m12-counted') === '1'; } catch (e) {}
+  fetch(base + (seen ? 'get' : 'hit') + id, { referrerPolicy: 'no-referrer' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      if (typeof d.value !== 'number') return;
+      try { localStorage.setItem('m12-counted', '1'); } catch (e) {}
+      var f = document.querySelector('footer');
+      var n = document.createElement('div');
+      n.id = 'visit-count';
+      n.style.marginTop = '6px';
+      n.textContent = '👁 عدد الزوار: ' + d.value.toLocaleString('en-US');
+      f.appendChild(n);
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
